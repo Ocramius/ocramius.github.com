@@ -264,7 +264,7 @@ nix build .#nixosConfigurations.identity-provider.config.system.build.vm
       modules = [
         ./machines/identity-provider/configuration.nix
 +        ./machines/identity-provider/disko-devices.nix
-+        sops-nix.nixosModules.sops
++        disko.nixosModules.disko
       ];
     };
   };
@@ -306,8 +306,9 @@ nix build .#nixosConfigurations.identity-provider.config.system.build.vm
       modules = [
         ./machines/identity-provider/configuration.nix
         ./machines/identity-provider/disko-devices.nix
-        sops-nix.nixosModules.sops
+        disko.nixosModules.disko
 +        ./machines/identity-provider/secrets.nix
++        sops-nix.nixosModules.sops
       ];
     };
   };
@@ -377,8 +378,9 @@ sops machines/identity-provider/secrets/identity-provider.json # now edit your s
       modules = [
         ./machines/identity-provider/configuration.nix
         ./machines/identity-provider/disko-devices.nix
-        sops-nix.nixosModules.sops
+        disko.nixosModules.disko
         ./machines/identity-provider/secrets.nix
+        sops-nix.nixosModules.sops
 +        ./machines/identity-provider/ssh.nix
       ];
     };
@@ -461,8 +463,9 @@ nixos-rebuild switch --flake .#identity-provider --target-host=root@<IP-OF-YOUR-
       modules = [
         ./machines/identity-provider/configuration.nix
         ./machines/identity-provider/disko-devices.nix
-        sops-nix.nixosModules.sops
+        disko.nixosModules.disko
         ./machines/identity-provider/secrets.nix
+        sops-nix.nixosModules.sops
         ./machines/identity-provider/ssh.nix
 +        #./machines/identity-provider/backups.nix # leave this commented, until user `kanidm` is added to our setup
       ];
@@ -528,8 +531,9 @@ sops machines/identity-provider/secrets/identity-provider.json
       modules = [
         ./machines/identity-provider/configuration.nix
         ./machines/identity-provider/disko-devices.nix
-        sops-nix.nixosModules.sops
+        disko.nixosModules.disko
         ./machines/identity-provider/secrets.nix
+        sops-nix.nixosModules.sops
         ./machines/identity-provider/ssh.nix
         #./machines/identity-provider/backups.nix # leave this commented, until user `kanidm` is added to our setup
 +        ./machines/identity-provider/dynamic-dns.nix
@@ -611,8 +615,9 @@ journalctl -u ddns-updater.service
       modules = [
         ./machines/identity-provider/configuration.nix
         ./machines/identity-provider/disko-devices.nix
-        sops-nix.nixosModules.sops
+        disko.nixosModules.disko
         ./machines/identity-provider/secrets.nix
+        sops-nix.nixosModules.sops
         ./machines/identity-provider/ssh.nix
         #./machines/identity-provider/backups.nix # leave this commented, until user `kanidm` is added to our setup
         ./machines/identity-provider/dynamic-dns.nix
@@ -754,8 +759,9 @@ journalctl -u acme-*.service
       modules = [
         ./machines/identity-provider/configuration.nix
         ./machines/identity-provider/disko-devices.nix
-        sops-nix.nixosModules.sops
+        disko.nixosModules.disko
         ./machines/identity-provider/secrets.nix
+        sops-nix.nixosModules.sops
         ./machines/identity-provider/ssh.nix
 -        #./machines/identity-provider/backups.nix # leave this commented, until user `kanidm` is added to our setup
 +        ./machines/identity-provider/backups.nix
